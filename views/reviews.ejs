@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reviews & Ratings | Campus Cafeteria Guide</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="guide-page">
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="page-hero reviews-hero">
+      <span class="eyebrow">STUDENT VOICES</span>
+      <h1>Reviews & Ratings</h1>
+      <p>Share your experience and help other students choose their next campus stop.</p>
+    </section>
+
+    <section class="reviews-section">
+      <div class="section-title">
+        <span class="eyebrow dark">YOUR OPINION MATTERS</span>
+        <h2>What makes a good campus café?</h2>
+        <p>Rate the food, service and atmosphere, then leave a helpful comment.</p>
+      </div>
+
+      <div class="rating-overview">
+        <div class="rating-overview-copy"><strong>Be part of the guide</strong><span>Reviews submitted here are saved in this browser for the project demo.</span></div>
+        <div class="rating-stars" aria-label="Five star rating">★★★★★</div>
+      </div>
+
+      <div class="reviews-layout">
+        <section class="review-list-panel">
+          <h2>Student feedback</h2>
+          <div id="reviewList" class="review-list">
+            <article class="review-card">
+              <div class="review-card-head"><strong>Campus visitor</strong><span class="review-stars">★★★★★</span></div>
+              <span class="review-cafe">Astrolabe</span>
+              <p>The coffee selection and calm atmosphere make it a nice place to take a break.</p>
+              <small>Example review</small>
+            </article>
+            <article class="review-card">
+              <div class="review-card-head"><strong>Campus visitor</strong><span class="review-stars">★★★★☆</span></div>
+              <span class="review-cafe">Blue Fig</span>
+              <p>A varied menu with plenty of breakfast and light meal options.</p>
+              <small>Example review</small>
+            </article>
+            <article class="review-card">
+              <div class="review-card-head"><strong>Campus visitor</strong><span class="review-stars">★★★★☆</span></div>
+              <span class="review-cafe">Bab Haretna</span>
+              <p>A casual option to meet friends and enjoy a relaxed break.</p>
+              <small>Example review</small>
+            </article>
+          </div>
+          <p class="review-demo-note">The three comments above are sample display content, not verified student submissions.</p>
+        </section>
+
+        <section class="review-form-panel">
+          <h2>Write a review</h2>
+          <form id="reviewForm">
+            <label for="studentName">Your name</label>
+            <input id="studentName" type="text" maxlength="35" placeholder="Enter your name" required>
+
+            <label for="cafeChoice">Choose a cafeteria</label>
+            <select id="cafeChoice" required>
+              <option value="">Select cafeteria</option>
+              <option>Astrolabe</option>
+              <option>Blue Fig</option>
+              <option>Bab Haretna</option>
+            </select>
+
+            <label for="ratingChoice">Your rating</label>
+            <select id="ratingChoice" required>
+              <option value="5">★★★★★ - Excellent</option>
+              <option value="4">★★★★☆ - Very good</option>
+              <option value="3">★★★☆☆ - Good</option>
+              <option value="2">★★☆☆☆ - Fair</option>
+              <option value="1">★☆☆☆☆ - Needs improvement</option>
+            </select>
+
+            <label for="reviewText">Your feedback</label>
+            <textarea id="reviewText" rows="5" maxlength="400" placeholder="Tell us about your experience..." required></textarea>
+            <button class="submit-review" type="submit">Submit Review</button>
+            <p id="reviewMessage" class="review-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script>
+    const form = document.getElementById('reviewForm');
+    const list = document.getElementById('reviewList');
+    const message = document.getElementById('reviewMessage');
+    const savedReviews = JSON.parse(localStorage.getItem('campusGuideReviews') || '[]');
+
+    function addReviewCard(review, isNew) {
+      const card = document.createElement('article');
+      card.className = 'review-card';
+      const head = document.createElement('div');
+      head.className = 'review-card-head';
+      const name = document.createElement('strong');
+      name.textContent = review.name;
+      const stars = document.createElement('span');
+      stars.className = 'review-stars';
+      stars.textContent = '★'.repeat(Number(review.rating)) + '☆'.repeat(5 - Number(review.rating));
+      head.append(name, stars);
+      const cafe = document.createElement('span');
+      cafe.className = 'review-cafe';
+      cafe.textContent = review.cafe;
+      const comment = document.createElement('p');
+      comment.textContent = review.comment;
+      const small = document.createElement('small');
+      small.textContent = isNew ? 'Your review' : 'Saved in this browser';
+      card.append(head, cafe, comment, small);
+      list.prepend(card);
+    }
+
+    savedReviews.forEach(review => addReviewCard(review, false));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const review = {
+        name: document.getElementById('studentName').value.trim(),
+        cafe: document.getElementById('cafeChoice').value,
+        rating: document.getElementById('ratingChoice').value,
+        comment: document.getElementById('reviewText').value.trim()
+      };
+      if (!review.name || !review.cafe || !review.comment) return;
+      savedReviews.push(review);
+      localStorage.setItem('campusGuideReviews', JSON.stringify(savedReviews));
+      addReviewCard(review, true);
+      form.reset();
+      message.textContent = 'Thank you! Your review has been added on this device.';
+    });
+  </script>
+</body>
+</html>

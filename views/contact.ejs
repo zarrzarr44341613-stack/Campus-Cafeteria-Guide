@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact & Feedback | Campus Cafeteria Guide</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="guide-page">
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="page-hero contact-hero">
+      <span class="eyebrow">WE'RE LISTENING</span>
+      <h1>Contact & Feedback</h1>
+      <p>Found a wrong price, a missing cafeteria, or have an idea to improve the guide? Tell us and help us make it better for every student.</p>
+    </section>
+
+    <section class="contact-section">
+      <div class="section-title">
+        <span class="eyebrow dark">GET IN TOUCH</span>
+        <h2>How can we help?</h2>
+        <p>Messages are saved in this browser for the project demo.</p>
+      </div>
+
+      <div class="contact-layout">
+        <aside class="contact-info">
+          <article class="contact-card"><span class="value-icon">✉</span><h3>Suggest a change</h3><p>Tell us about outdated menu items, prices or opening hours.</p></article>
+          <article class="contact-card"><span class="value-icon">⌖</span><h3>Add a cafeteria</h3><p>Know a spot on campus we missed? Send us its name and area.</p></article>
+          <article class="contact-card"><span class="value-icon">✦</span><h3>Share an idea</h3><p>New features, better design, anything that would make your day easier.</p></article>
+          <p class="map-note">University of Petra, Amman, Jordan</p>
+        </aside>
+
+        <section class="contact-form-panel">
+          <h2>Send us a message</h2>
+          <form id="contactForm" novalidate>
+            <label for="cName">Your name</label>
+            <input id="cName" type="text" maxlength="35" placeholder="Enter your name" required>
+
+            <label for="cEmail">Email (optional)</label>
+            <input id="cEmail" type="email" maxlength="80" placeholder="name@example.com">
+
+            <label for="cTopic">Topic</label>
+            <select id="cTopic" required>
+              <option value="">Select a topic</option>
+              <option>Wrong or outdated information</option>
+              <option>Add a cafeteria or menu item</option>
+              <option>Website suggestion</option>
+              <option>Other</option>
+            </select>
+
+            <label for="cMsg">Your message</label>
+            <textarea id="cMsg" rows="5" maxlength="500" placeholder="Write your message..." required></textarea>
+            <small id="cCount" class="char-count">0 / 500</small>
+
+            <button class="submit-review" type="submit">Send Message</button>
+            <p id="cStatus" class="review-message" role="status"></p>
+          </form>
+        </section>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <div class="section-title">
+        <span class="eyebrow dark">QUICK ANSWERS</span>
+        <h2>Frequently asked questions</h2>
+      </div>
+      <div class="faq-list">
+        <details><summary>Are the menu prices exact?</summary><p>Prices are indicative and may change. Please confirm at the cafeteria.</p></details>
+        <details><summary>Does the campus map show exact locations?</summary><p>No. It is a schematic area guide that groups cafeterias by campus area.</p></details>
+        <details><summary>Where are my reviews and messages saved?</summary><p>In your own browser only, as this is a university project demo.</p></details>
+        <details><summary>How do I add my own review?</summary><p>Open the <a href="/reviews">Reviews & Ratings</a> page and fill in the form.</p></details>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const status = document.getElementById('cStatus');
+    const msg = document.getElementById('cMsg');
+    const count = document.getElementById('cCount');
+    const KEY = 'campusGuideMessages';
+
+    msg.addEventListener('input', () => { count.textContent = msg.value.length + ' / 500'; });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      status.className = 'review-message';
+      const name = document.getElementById('cName').value.trim();
+      const email = document.getElementById('cEmail').value.trim();
+      const topic = document.getElementById('cTopic').value;
+      const text = msg.value.trim();
+
+      if (!name || !topic || text.length < 10) {
+        status.textContent = 'Please enter your name, choose a topic and write at least 10 characters.';
+        status.classList.add('error');
+        return;
+      }
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        status.textContent = 'Please enter a valid email address or leave it empty.';
+        status.classList.add('error');
+        return;
+      }
+      try {
+        const saved = JSON.parse(localStorage.getItem(KEY) || '[]');
+        saved.push({ name, email, topic, text, date: new Date().toISOString() });
+        localStorage.setItem(KEY, JSON.stringify(saved));
+      } catch (err) { /* storage unavailable: still show success for the demo */ }
+      form.reset();
+      count.textContent = '0 / 500';
+      status.textContent = 'Thank you, ' + name + '! Your message was received.';
+    });
+  </script>
+</body>
+</html>

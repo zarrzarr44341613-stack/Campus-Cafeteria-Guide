@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Cafeteria Guide</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <%- include('partials/header') %>
+
+    <section class="hero">
+        <img src="/images/pic1.png" alt="University of Petra" class="hero-image">
+
+        <div class="hero-content">
+            <h1>Discover Your Campus Cafeterias</h1>
+            <p>Explore cafeterias and find your favorite spot at the University of Petra.</p>
+            <a href="/campus-map" class="hero-btn">Explore Campus Map</a>
+        </div>
+    </section>
+
+    <section class="featured">
+        <h2>Discover Our Cafeterias</h2>
+        <p>Find the perfect spot for your next break at the University of Petra.</p>
+
+        <div class="cafeteria-container">
+
+           <div class="cafeteria-card">
+                <img src="/images/caf3.png" alt="Cafeteria 1">
+                <h3>Cafeteria One</h3>
+                <p>A Jordanian specialty coffee brand focused on coffee culture and the café experience.</p>
+                <a href="/cafeterias#astrolabe" class="hero-btn">
+                 View Details
+                </a>
+            </div>
+
+            <div class="cafeteria-card">
+                <img src="/images/caf2.png" alt="Cafeteria 2">
+                <h3>Cafeteria Two</h3>
+                <p>A contemporary café concept known for its creative atmosphere and casual dining experience.</p>
+                <a href="/cafeterias#bluefig" class="hero-btn">
+                View Details
+                </a>
+            </div>
+
+            <div class="cafeteria-card">
+                <img src="/images/caf1.png" alt="Cafeteria 3">
+                <h3>Cafeteria Three</h3>
+                <p>A campus gathering spot where students can take a break and enjoy time between classes.</p>
+                <a href="/cafeterias#bab-haretna" class="hero-btn">
+                View Details
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="services">
+        <h2>How Can We Help You?</h2>
+        <p>Everything you need to explore campus cafeterias.</p>
+
+        <div class="services-container">
+
+            <div class="service-card">
+                <h3>Find a Cafeteria</h3>
+                <p>Discover cafeteria locations around campus.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Explore Menus</h3>
+                <p>Browse food and drinks from campus cafeterias.</p>
+            </div>
+
+            <div class="service-card">
+                <h3>Student Reviews</h3>
+                <p>Read experiences and reviews shared by students.</p>
+            </div>
+
+        </div>
+    </section>
+
+    <%- include('partials/footer') %>
+
+</body>
+</html>

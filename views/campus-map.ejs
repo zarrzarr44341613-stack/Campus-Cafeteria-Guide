@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Map | Campus Cafeteria Guide</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+    <main class="map-page">
+        <section class="map-heading">
+            <span class="eyebrow dark">FIND YOUR NEXT STOP</span>
+            <h1>Campus Cafeteria Map</h1>
+            <p>Explore the campus areas where our three featured cafeterias are located.</p>
+        </section>
+
+        <section class="map-layout">
+            <div class="schematic-map" role="img" aria-label="Schematic campus area guide showing Astrolabe and Blue Fig in the Commercial Market area and Bab Haretna in the Bab Haretna complex. This is not a scale map.">
+                <div class="map-top-label">UNIVERSITY OF PETRA · AREA GUIDE</div>
+                <div class="map-road road-horizontal"></div><div class="map-road road-vertical"></div>
+                <div class="map-zone commercial-zone"><span class="zone-label">COMMERCIAL MARKET</span><div class="map-pin pin-astro"><b>1</b><span>Astrolabe</span></div><div class="map-pin pin-blue"><b>2</b><span>Blue Fig</span></div></div>
+                <div class="map-zone bab-zone"><span class="zone-label">BAB HARETNA COMPLEX</span><div class="map-pin pin-bab"><b>3</b><span>Bab Haretna</span></div></div>
+                <div class="map-compass">N<br>↑</div>
+                <div class="map-disclaimer">Schematic area guide · Not to scale</div>
+            </div>
+            <aside class="map-legend">
+                <h2>Featured Cafeterias</h2>
+                <article class="map-place"><span class="number-badge">1</span><div><h3>Astrolabe</h3><p>Commercial Market</p></div></article>
+                <article class="map-place"><span class="number-badge">2</span><div><h3>Blue Fig</h3><p>Commercial Market</p></div></article>
+                <article class="map-place"><span class="number-badge">3</span><div><h3>Bab Haretna</h3><p>Bab Haretna complex</p></div></article>
+                <p class="map-note">The map groups locations by the campus areas identified for this project. It does not claim exact building coordinates or indoor shop positions.</p>
+            </aside>
+        </section>
+        <section class="map-help"><h2>Need more details?</h2><p>Visit the cafeterias page for more information about the featured places.</p><a class="hero-btn" href="/cafeterias">Explore Cafeterias</a></section>
+    </main>
+    <%- include('partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Campus Cafeteria Guide</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('partials/header') %>
+
+    <main class="about-page">
+        <section class="about-hero">
+            <div class="about-hero-content">
+                <span class="eyebrow">UNIVERSITY OF PETRA</span>
+                <h1>About Campus Cafeteria Guide</h1>
+                <p>A simple campus companion that helps students discover cafeteria options and find their way around the university.</p>
+                <a class="hero-btn" href="/campus-map">Explore the Campus Map</a>
+            </div>
+        </section>
+
+        <section class="about-intro content-section">
+            <span class="eyebrow dark">WHO WE ARE</span>
+            <h2>Making campus breaks easier</h2>
+            <p>Campus Cafeteria Guide is a student-focused project for the University of Petra. It brings useful cafeteria information together in one convenient place, helping students discover places to eat, explore available menus, and locate featured cafeterias around campus.</p>
+        </section>
+
+        <section class="about-values">
+            <article class="value-card"><span class="value-icon">⌖</span><h3>Our Mission</h3><p>Make it easier for students to find cafeteria locations and plan their breaks between classes.</p></article>
+            <article class="value-card"><span class="value-icon">☰</span><h3>What We Offer</h3><p>A convenient guide to featured cafeterias, location information, and menu details as they become available.</p></article>
+            <article class="value-card"><span class="value-icon">✦</span><h3>Our Goal</h3><p>Create a clear, friendly, and easy-to-use resource that supports everyday student life on campus.</p></article>
+        </section>
+
+        <section class="featured-about content-section">
+            <span class="eyebrow dark">FEATURED PLACES</span>
+            <h2>Discover the cafeterias</h2>
+            <p class="section-lead">Our guide currently highlights three campus destinations.</p>
+            <div class="about-cafe-grid">
+                <article class="about-cafe-card"><img src="/images/caf1.png" alt="Campus cafeteria"><div><h3>Astrolabe</h3><p>Located in the Commercial Market area.</p></div></article>
+                <article class="about-cafe-card"><img src="/images/caf2.png" alt="Campus café"><div><h3>Blue Fig</h3><p>Located in the Commercial Market area.</p></div></article>
+                <article class="about-cafe-card"><img src="/images/caf3.png" alt="Cafeteria at the university"><div><h3>Bab Haretna</h3><p>Located in the Bab Haretna complex.</p></div></article>
+            </div>
+            <p class="location-note">Location information is shown by campus area; exact shop entrances or indoor positions should be confirmed on site.</p>
+        </section>
+
+        <section class="about-cta"><h2>Ready to explore?</h2><p>Use the campus guide to see the featured cafeteria areas.</p><a class="hero-btn" href="/campus-map">View Campus Map</a></section>
+    </main>
+
+    <%- include('partials/footer') %>
+</body>
+</html>

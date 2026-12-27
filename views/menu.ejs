@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menus | Campus Cafeteria Guide</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="guide-page">
+  <%- include('partials/header') %>
+
+  <main>
+    <section class="page-hero menu-hero">
+      <span class="eyebrow">TASTE YOUR CAMPUS</span>
+      <h1>Explore the Menus</h1>
+      <p>Find something you love. Browse popular food and drinks from the cafeterias around campus.</p>
+    </section>
+
+    <section class="menu-section">
+      <div class="section-title">
+        <span class="eyebrow dark">FOOD & DRINKS</span>
+        <h2>Choose a cafeteria</h2>
+        <p>Menu highlights and indicative prices in Jordanian dinars (JOD).</p>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Choose cafeteria">
+        <button class="menu-tab active" data-cafe="all" type="button">All Cafeterias</button>
+        <button class="menu-tab" data-cafe="astrolabe" type="button">Astrolabe</button>
+        <button class="menu-tab" data-cafe="bluefig" type="button">Blue Fig</button>
+        <button class="menu-tab" data-cafe="haretna" type="button">Bab Haretna</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid">
+        <% const items = [
+          {c:'astrolabe',name:'Spanish Latte',category:'Drinks',desc:'Espresso, steamed milk and a touch of sweetness.',price:'3.75'},
+          {c:'astrolabe',name:'Iced Spanish Latte',category:'Drinks',desc:'A chilled espresso drink with creamy milk.',price:'3.75'},
+          {c:'astrolabe',name:'Cappuccino',category:'Drinks',desc:'Espresso topped with steamed milk and foam.',price:'3.25'},
+          {c:'astrolabe',name:'Halloumi & Zaatar Croissant',category:'Bakery',desc:'Flaky pastry with halloumi and zaatar.',price:'2.50'},
+          {c:'astrolabe',name:'Chicken BBQ Sandwich',category:'Sandwiches',desc:'Grilled chicken, cheddar and smoky BBQ sauce.',price:'5.00'},
+          {c:'astrolabe',name:'Blueberry Cheesecake',category:'Desserts',desc:'Creamy cheesecake with a biscuit base.',price:'4.00'},
+          {c:'bluefig',name:'Avocado Toast',category:'Breakfast',desc:'Sourdough toast with labneh, avocado and seeds.',price:'6.48'},
+          {c:'bluefig',name:'English Breakfast',category:'Breakfast',desc:'Eggs, sausages, turkey bacon and hash browns.',price:'9.20'},
+          {c:'bluefig',name:'Zaatar Manaqeesh',category:'Bakery',desc:'Freshly baked flatbread topped with zaatar.',price:'3.78'},
+          {c:'bluefig',name:'Caesar Salad',category:'Salads',desc:'Lettuce, light Caesar dressing, parmesan and croutons.',price:'6.48'},
+          {c:'bluefig',name:'Original Angus Burger',category:'Main Dishes',desc:'Grilled Angus patty, cheddar, lettuce and tomato.',price:'11.34'},
+          {c:'bluefig',name:'Chocolate Cake',category:'Desserts',desc:'Rich chocolate cake.',price:'4.59'},
+          {c:'haretna',name:'Chicken Shawarma Sandwich',category:'Sandwiches',desc:'Chicken shawarma with garlic sauce and pickles.',price:'2.50',sample:true},
+          {c:'haretna',name:'Crispy Chicken Meal',category:'Main Dishes',desc:'Crispy chicken served with fries and sauce.',price:'4.50',sample:true},
+          {c:'haretna',name:'French Fries',category:'Sides',desc:'Golden fries served with a dipping sauce.',price:'1.50',sample:true},
+          {c:'haretna',name:'Fresh Lemon Mint',category:'Drinks',desc:'Refreshing lemon and mint drink.',price:'2.00',sample:true},
+          {c:'haretna',name:'Classic Burger',category:'Main Dishes',desc:'Beef burger with lettuce, tomato and cheese.',price:'3.75',sample:true},
+          {c:'haretna',name:'Hot Tea',category:'Drinks',desc:'A warm cup of traditional tea.',price:'1.00',sample:true}
+        ]; %>
+        <% items.forEach(item => { %>
+          <article class="menu-card" data-cafe="<%= item.c %>">
+            <div class="menu-card-top"><span class="menu-category"><%= item.category %></span><span class="menu-symbol">✦</span></div>
+            <h3><%= item.name %></h3>
+            <p><%= item.desc %></p>
+            <div class="menu-card-bottom"><span class="cafe-name"><%= item.c === 'astrolabe' ? 'Astrolabe' : item.c === 'bluefig' ? 'Blue Fig' : 'Bab Haretna' %></span><strong><%= item.price %> JOD</strong></div>
+            <% if (item.sample) { %><small class="sample-label">Sample item & estimated price</small><% } %>
+          </article>
+        <% }) %>
+      </div>
+      <p class="menu-disclaimer">Menu highlights only. Astrolabe and Blue Fig items/prices are based on publicly listed menu information and may change by branch. Bab Haretna items and prices are illustrative sample content for this project because a verified menu for the campus location was not available. Please confirm with the cafeteria before ordering.</p>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script>
+    document.querySelectorAll('.menu-tab').forEach(button => {
+      button.addEventListener('click', () => {
+        document.querySelectorAll('.menu-tab').forEach(tab => tab.classList.remove('active'));
+        button.classList.add('active');
+        const selected = button.dataset.cafe;
+        document.querySelectorAll('.menu-card').forEach(card => {
+          card.hidden = selected !== 'all' && card.dataset.cafe !== selected;
+        });
+      });
+    });
+  </script>
+</body>
+</html>
